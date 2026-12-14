@@ -1,0 +1,48 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-canvas: 246 244 239;
+    --color-surface: 255 253 249;
+    --color-muted: 239 236 228;
+    --color-hairline: 224 218 205;
+    --color-ink: 26 29 33;
+    --color-ink-muted: 94 90 82;
+  }
+
+  .dark {
+    --color-canvas: 18 20 23;
+    --color-surface: 26 29 34;
+    --color-muted: 36 40 47;
+    --color-hairline: 48 53 62;
+    --color-ink: 243 239 230;
+    --color-ink-muted: 162 155 144;
+  }
+
+  body {
+    @apply bg-canvas text-ink font-sans transition-colors duration-150;
+  }
+
+  h1,
+  h2 {
+    @apply font-display tracking-tight;
+  }
+}
+
+.prose-portal p {
+  @apply mb-2 leading-relaxed;
+}
+.prose-portal ul {
+  @apply list-disc pl-5 mb-2;
+}
+.prose-portal ol {
+  @apply list-decimal pl-5 mb-2;
+}
+.prose-portal code {
+  @apply bg-muted px-1.5 py-0.5 rounded text-xs font-mono;
+}
+.prose-portal a {
+  @apply text-brand-600 dark:text-brand-400 underline underline-offset-2;
+}

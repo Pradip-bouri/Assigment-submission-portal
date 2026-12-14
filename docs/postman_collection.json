@@ -1,0 +1,162 @@
+{
+  "info": {
+    "name": "University Assignment Submission Portal API v1",
+    "_postman_id": "a7f3e4d0-1b2c-4f88-9c33-112233445566",
+    "description": "Postman v2.1 collection for the MERN Assignment Submission Portal (/api/v1).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000/api/v1" },
+    { "key": "accessToken", "value": "" },
+    { "key": "courseId", "value": "" },
+    { "key": "assignmentId", "value": "" },
+    { "key": "submissionId", "value": "" }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [{ "key": "token", "value": "{{accessToken}}", "type": "string" }]
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/auth/register",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Student Demo\",\n  \"email\": \"demo@uniportal.edu\",\n  \"password\": \"Password123!\",\n  \"role\": \"student\",\n  \"rollNumber\": \"CSE202699\",\n  \"department\": \"CSE\",\n  \"semester\": 5\n}"
+            }
+          }
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"vikram.rao@uniportal.edu\",\n  \"password\": \"Password123!\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Refresh Token",
+          "request": { "method": "POST", "url": "{{baseUrl}}/auth/refresh" }
+        },
+        {
+          "name": "Logout",
+          "request": { "method": "POST", "url": "{{baseUrl}}/auth/logout" }
+        },
+        {
+          "name": "Forgot Password",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/auth/forgot-password",
+            "body": { "mode": "raw", "raw": "{\n  \"email\": \"student01@uniportal.edu\"\n}" }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Courses",
+      "item": [
+        { "name": "List Courses", "request": { "method": "GET", "url": "{{baseUrl}}/courses" } },
+        {
+          "name": "Create Course",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/courses",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Software Engineering\",\n  \"code\": \"CS301\",\n  \"semester\": \"Fall 2026\",\n  \"description\": \"Course description\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Join Course",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/courses/join",
+            "body": { "mode": "raw", "raw": "{\n  \"joinCode\": \"CS301FALL\"\n}" }
+          }
+        },
+        { "name": "Course Detail", "request": { "method": "GET", "url": "{{baseUrl}}/courses/{{courseId}}" } }
+      ]
+    },
+    {
+      "name": "Assignments & Submissions",
+      "item": [
+        {
+          "name": "Create Assignment",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/courses/{{courseId}}/assignments",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Lab 1\",\n  \"description\": \"<p>Submit report PDF</p>\",\n  \"dueDate\": \"2026-12-30T18:00:00.000Z\",\n  \"maxMarks\": 100,\n  \"allowedFileTypes\": [\"pdf\", \"zip\"],\n  \"status\": \"published\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Submit Assignment (Multipart)",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/assignments/{{assignmentId}}/submissions",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "notes", "value": "Final submission", "type": "text" },
+                { "key": "files", "type": "file", "src": "" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "List Submissions (Teacher)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/assignments/{{assignmentId}}/submissions?status=&page=1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Grading & Dashboards",
+      "item": [
+        {
+          "name": "Grade Submission",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/submissions/{{submissionId}}/grade",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rawMarks\": 90,\n  \"feedback\": \"Well documented.\",\n  \"publish\": true\n}"
+            }
+          }
+        },
+        {
+          "name": "Publish All Grades",
+          "request": { "method": "PATCH", "url": "{{baseUrl}}/assignments/{{assignmentId}}/grades/publish" }
+        },
+        {
+          "name": "Export Grades CSV",
+          "request": { "method": "GET", "url": "{{baseUrl}}/assignments/{{assignmentId}}/grades/export" }
+        },
+        { "name": "Student Dashboard", "request": { "method": "GET", "url": "{{baseUrl}}/dashboards/student" } },
+        { "name": "Teacher Dashboard", "request": { "method": "GET", "url": "{{baseUrl}}/dashboards/teacher" } },
+        { "name": "Admin Dashboard", "request": { "method": "GET", "url": "{{baseUrl}}/dashboards/admin" } },
+        { "name": "List Notifications", "request": { "method": "GET", "url": "{{baseUrl}}/notifications" } }
+      ]
+    }
+  ]
+}

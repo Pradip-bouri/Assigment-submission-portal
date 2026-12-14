@@ -1,0 +1,16 @@
+node_modules/
+server/node_modules/
+client/node_modules/
+client/dist/
+server/uploads/*
+!server/uploads/.gitkeep
+server/coverage/
+server/.tmp-mongo*
+client/coverage/
+client/playwright-report/
+client/test-results/
+.env
+server/.env
+client/.env
+*.log
+.DS_Store
